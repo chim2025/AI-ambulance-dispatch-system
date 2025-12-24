@@ -1,0 +1,29 @@
+### `config/model_config.yaml`
+
+severity_classifier:
+  model_type: "xgboost"
+  params:
+    max_depth: 6
+    learning_rate: 0.1
+    n_estimators: 200
+    objective: "multi:softmax"
+    num_class: 4
+  features:
+    - "chest_pain"
+    - "breathing_difficulty"
+    - "unconscious"
+    - "age"
+    - "hour_of_day"
+    - "is_rush_hour"
+
+traffic_predictor:
+  model_type: "lstm"
+  sequence_length: 12
+  input_size: 10
+  hidden_size: 128
+  num_layers: 2
+  dropout: 0.2
+  learning_rate: 0.001
+  batch_size: 64
+  epochs: 50
+

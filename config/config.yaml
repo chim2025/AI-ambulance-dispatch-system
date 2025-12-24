@@ -1,0 +1,39 @@
+### `config/config.yaml`
+
+# System Configuration
+system:
+  num_ambulances: 10
+  num_hospitals: 5
+  city_bounds:
+    min_lat: 6.4000
+    max_lat: 6.6000
+    min_lon: 3.3000
+    max_lon: 3.5000
+  simulation_speed: 1.0
+
+# Data paths
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  synthetic_dir: "data/synthetic"
+  
+# Model paths
+models:
+  severity_classifier: "models/saved_models/severity_classifier.pkl"
+  traffic_predictor: "models/saved_models/traffic_predictor.pth"
+  rl_agent: "models/saved_models/rl_agent.pth"
+
+# Logging
+logging:
+  level: "INFO"
+  log_dir: "logs"
+  use_wandb: true
+  wandb_project: "ambulance-dispatch"
+
+# API
+api:
+  host: "0.0.0.0"
+  port: 8000
+  debug: false
+  cors_origins: ["*"]
+
