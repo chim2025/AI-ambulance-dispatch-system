@@ -1,5 +1,5 @@
 ### `requirements.txt`
-```
+
 # Core Dependencies
 numpy==1.24.3
 pandas==2.0.3
@@ -64,5 +64,5 @@ black==23.7.0
 flake8==6.0.0
 mypy==1.4.1
 pre-commit==3.3.3
-```
+
 

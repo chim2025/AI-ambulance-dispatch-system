@@ -1,6 +1,6 @@
-# ============================================================
+
 # FILE: data/synthetic/generate_synthetic_data.py
-# ============================================================
+
 
 import pandas as pd
 import numpy as np
@@ -20,7 +20,7 @@ def generate_emergency_calls(num_calls=10000):
     symptoms = [
         'chest pain', 'difficulty breathing', 'unconscious', 'severe bleeding',
         'broken bone', 'stroke symptoms', 'allergic reaction', 'cardiac arrest',
-        'seizure', 'fall injury', 'abdominal pain', 'head injury'
+        'seizure', 'fall injury', 'abdominal pain', 'head injury', 'death', 
     ]
     
     location_types = ['residential', 'commercial', 'street', 'public_facility', 'industrial']

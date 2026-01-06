@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document Version="2" AppVersion="2.6.0.3">
+  <Source Type="DelimitedText">
+    <DelimitedTextSettings LoadAllColumns="true" SkipLines="0" MaxLines="0" DecimalSeparator="Point" ThousandSeparator="Default" ShowParsingErrors="false" IgnoreQuoting="false" AddColumnsWhenRowsHaveMoreValuesThanHeaders="false" ColumnsDontHaveHeaders="false">
+      <FileDefinition Mode="Single" FileName="C:\Users\chime\OneDrive\Desktop\AI-ambulance-dispatch-system\data\raw\emergency_calls.csv" />
+      <Separator SeparatorType="Comma" />
+      <Encoding EncodingType="UTF8" />
+    </DelimitedTextSettings>
+  </Source>
+  <AnalysisView Version="2" AppVersion="2.6.0.3" LayoutMode="Filters" />
+  <Columns>
+    <Column Name="call_id" Width="80" Format="NoFormat" />
+    <Column Name="call_time" Width="80" Format="NoFormat" />
+    <Column Name="caller_name" Width="80" Format="NoFormat" />
+    <Column Name="caller_relationship" Width="80" Format="NoFormat" />
+    <Column Name="transcript" Width="80" Format="NoFormat" />
+    <Column Name="symptom" Width="80" Format="NoFormat" />
+    <Column Name="severity" Width="80" Format="NoFormat" />
+    <Column Name="criticality" Width="80" Format="NoFormat" />
+    <Column Name="age" Width="80" Format="NoFormat" />
+    <Column Name="location_type" Width="80" Format="NoFormat" />
+    <Column Name="latitude" Width="80" Format="NoFormat" />
+    <Column Name="longitude" Width="80" Format="NoFormat" />
+    <Column Name="nearest_hospital" Width="80" Format="NoFormat" />
+    <Column Name="distance_to_hospital_km" Width="80" Format="NoFormat" />
+    <Column Name="ambulance_travel_time_minutes" Width="80" Format="NoFormat" />
+    <Column Name="dispatch_status" Width="80" Format="NoFormat" />
+    <Column Name="response_time_label" Width="80" Format="NoFormat" />
+    <Column Name="survival_outcome" Width="80" Format="NoFormat" />
+  </Columns>
+  <ExportSettings FileFormat="DelimitedText" FileName="" ExportAllColumns="true">
+    <DelimitedTextOptions DecimalSeparator="Point" WrapTextMode="Auto" DontWriteColumnHeaders="false" DontWriteBom="false">
+      <Separator SeparatorType="Comma" />
+      <Encoding EncodingType="UTF8" />
+    </DelimitedTextOptions>
+  </ExportSettings>
+</Document>

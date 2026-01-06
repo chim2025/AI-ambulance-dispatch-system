@@ -1,0 +1,68 @@
+{
+  "hospital_names_nigeria": [
+    "Lagos University Teaching Hospital (LUTH)",
+    "University College Hospital Ibadan (UCH)",
+    "National Hospital Abuja",
+    "LASUTH Ikeja",
+    "Garki Hospital Abuja",
+    "Olabisi Onabanjo University Hospital",
+    "Nnamdi Azikiwe University Teaching Hospital",
+    "Federal Medical Centre Abeokuta",
+    "Holy Family Catholic Hospital",
+    "St. Nicholas Hospital Lagos"
+  ],
+  "hospital_specialties": [
+    ["general","trauma"],
+    ["general","cardiac"],
+    ["general","stroke"],
+    ["general","trauma","cardiac"],
+    ["general","pediatrics"]
+  ],
+  "location_types": ["residential","commercial","street","public_facility","industrial"],
+  "caller_relationships": ["self","family","friend","bystander","healthcare_worker"],
+  "symptoms": ["chest pain","difficulty breathing","unconscious","severe bleeding","broken bone","stroke symptoms","allergic reaction","cardiac arrest","seizure","fall injury","abdominal pain","head injury","death"],
+  "severity_categories": [
+    {"symptoms":["cardiac arrest","unconscious","stroke symptoms"], "severity_levels":[2,3], "weights":[0.3,0.7]},
+    {"symptoms":["chest pain","difficulty breathing","severe bleeding"], "severity_levels":[1,2,3], "weights":[0.2,0.5,0.3]},
+    {"symptoms":["broken bone","allergic reaction","seizure","fall injury","abdominal pain","head injury","death"], "severity_levels":[0,1,2], "weights":[0.4,0.5,0.1]}
+  ],
+  "traffic": {
+    "rush_hours": [7,8,9,17,18,19],
+    "night_hours": [0,1,2,3,4,5],
+    "rush_mean": 25, "rush_std": 10,
+    "night_mean": 50, "night_std": 5,
+    "day_mean": 40, "day_std": 8,
+    "rush_congestion_range": [0.6,0.9],
+    "night_congestion_range": [0.1,0.3],
+    "day_congestion_range": [0.3,0.6],
+    "weekend_speed_factor": 1.2,
+    "weekend_congestion_factor": 0.7,
+    "min_speed": 10,
+    "max_speed": 60
+  },
+  "num_road_segments": 100,
+  "transcript_templates": {
+    "weights": {"neutral":0.3,"mild_local":0.5,"strong_local":0.2},
+    "neutral": {
+      "intros": ["This is {caller_name}, I am calling as the {relationship}.","Hello, this is {caller_name}. I am the {relationship} calling."],
+      "symptoms": ["The patient is experiencing {symptom}.","{symptom} was detected suddenly."],
+      "conditions": ["Condition is serious.","It is stable but requires support."],
+      "locations": ["at home","at the office","at a public place"],
+      "urgency": ["Please send help immediately.","Urgent support is required."]
+    },
+    "mild_local": {
+      "intros": ["Hello, this is {caller_name}, I am the {relationship}.","{caller_name} here, {relationship} of the patient."],
+      "symptoms": ["We just noticed {symptom}.","My {relationship} is showing signs of {symptom}."],
+      "conditions": ["It is getting worse.","We are worried, condition is not okay."],
+      "locations": ["inside house","for office","around market area"],
+      "urgency": ["We need ambulance now.","Please come quickly."]
+    },
+    "strong_local": {
+      "intros": ["Abeg this na {caller_name}, I be {relationship}!","{caller_name} dey talk, na me be {relationship}!"],
+      "symptoms": ["Person don start {symptom}.","{relationship} no dey breathe well, e be like {symptom}."],
+      "conditions": ["E don red!","E don critical well-well!"],
+      "locations": ["for street side","for express","inside compound"],
+      "urgency": ["Abeg ambulance run come!","Make una come quick abeg!"]
+    }
+  }
+}
