@@ -8,8 +8,8 @@ with open("README.md", "r", encoding="utf-8") as fh:
 setup(
     name="ai-ambulance-dispatch",
     version="0.1.0",
-    author="Your Name",
-    author_email="your.email@example.com",
+    author="Chimenka Goodluck",
+    author_email="chimenkagoodluck@gmail.com",
     description="AI-powered ambulance dispatch system using ML and RL",
     long_description=long_description,
     long_description_content_type="text/markdown",

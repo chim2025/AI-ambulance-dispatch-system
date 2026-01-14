@@ -157,7 +157,7 @@ def generate_hospital_data():
 
 if __name__ == '__main__':
     print("Generating synthetic data...")
-    generate_emergency_calls(10000)
+    generate_emergency_calls(50000)
     generate_traffic_data(50000)
     generate_hospital_data()
     print("Data generation complete!")
