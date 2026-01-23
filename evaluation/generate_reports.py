@@ -1,6 +1,3 @@
-# ============================================================
-# FILE: evaluation/generate_reports.py
-# ============================================================
 
 import sys
 from pathlib import Path
@@ -22,21 +19,21 @@ def generate_training_report(metrics_path='logs/dqn_metrics.json'):
     
     logger.info("Generating training report...")
     
-    # Load metrics
+   
     with open(metrics_path, 'r') as f:
         metrics = json.load(f)
     
     episode_metrics = metrics['episode_metrics']
     eval_metrics = metrics['eval_metrics']
     
-    # Create report
+  
     fig, axes = plt.subplots(3, 2, figsize=(15, 12))
     fig.suptitle('Training Report', fontsize=16, fontweight='bold')
     
-    # 1. Episode Rewards
+  
     axes[0, 0].plot(episode_metrics['episode'], episode_metrics['reward'], alpha=0.6)
     
-    # Moving average
+   
     window = 50
     if len(episode_metrics['reward']) >= window:
         moving_avg = pd.Series(episode_metrics['reward']).rolling(window).mean()
@@ -49,28 +46,28 @@ def generate_training_report(metrics_path='logs/dqn_metrics.json'):
     axes[0, 0].legend()
     axes[0, 0].grid(True, alpha=0.3)
     
-    # 2. Loss
+ 
     axes[0, 1].plot(episode_metrics['episode'], episode_metrics['loss'])
     axes[0, 1].set_xlabel('Episode')
     axes[0, 1].set_ylabel('Loss')
     axes[0, 1].set_title('Training Loss')
     axes[0, 1].grid(True, alpha=0.3)
     
-    # 3. Response Times
+   
     axes[1, 0].plot(episode_metrics['episode'], episode_metrics['avg_response_time'])
     axes[1, 0].set_xlabel('Episode')
     axes[1, 0].set_ylabel('Response Time (s)')
     axes[1, 0].set_title('Average Response Time')
     axes[1, 0].grid(True, alpha=0.3)
     
-    # 4. Completed Dispatches
+  
     axes[1, 1].plot(episode_metrics['episode'], episode_metrics['completed_dispatches'])
     axes[1, 1].set_xlabel('Episode')
     axes[1, 1].set_ylabel('Dispatches')
     axes[1, 1].set_title('Completed Dispatches per Episode')
     axes[1, 1].grid(True, alpha=0.3)
     
-    # 5. Epsilon Decay (if DQN)
+  
     if any(e > 0 for e in episode_metrics['epsilon']):
         axes[2, 0].plot(episode_metrics['episode'], episode_metrics['epsilon'])
         axes[2, 0].set_xlabel('Episode')
@@ -78,7 +75,7 @@ def generate_training_report(metrics_path='logs/dqn_metrics.json'):
         axes[2, 0].set_title('Exploration Rate (Epsilon)')
         axes[2, 0].grid(True, alpha=0.3)
     
-    # 6. Evaluation Performance
+   
     if eval_metrics and len(eval_metrics['episode']) > 0:
         axes[2, 1].plot(eval_metrics['episode'], eval_metrics['eval_reward'], 
                        marker='o', label='Eval Reward')
@@ -101,27 +98,27 @@ def generate_comparison_report(comparison_csv='logs/agent_comparison.csv'):
     """Generate agent comparison report"""
     logger.info("Generating comparison report...")
     
-    # Load comparison data
+   
     df = pd.read_csv(comparison_csv, index_col=0)
     
     fig, axes = plt.subplots(2, 2, figsize=(15, 10))
     fig.suptitle('Agent Comparison Report', fontsize=16, fontweight='bold')
     
-    # 1. Average Reward Comparison
+  
     df['avg_reward'].plot(kind='bar', ax=axes[0, 0], color='skyblue')
     axes[0, 0].set_ylabel('Average Reward')
     axes[0, 0].set_title('Average Reward by Agent')
     axes[0, 0].grid(True, alpha=0.3, axis='y')
     axes[0, 0].tick_params(axis='x', rotation=45)
     
-    # 2. Response Time Comparison
+   
     df['avg_response_time'].plot(kind='bar', ax=axes[0, 1], color='lightcoral')
     axes[0, 1].set_ylabel('Response Time (s)')
     axes[0, 1].set_title('Average Response Time by Agent')
     axes[0, 1].grid(True, alpha=0.3, axis='y')
     axes[0, 1].tick_params(axis='x', rotation=45)
     
-    # 3. Success Rate Comparison
+  
     if 'avg_success_rate' in df.columns:
         df['avg_success_rate'].plot(kind='bar', ax=axes[1, 0], color='lightgreen')
         axes[1, 0].set_ylabel('Success Rate')
@@ -129,8 +126,7 @@ def generate_comparison_report(comparison_csv='logs/agent_comparison.csv'):
         axes[1, 0].grid(True, alpha=0.3, axis='y')
         axes[1, 0].tick_params(axis='x', rotation=45)
     
-    # 4. Overall Score (composite metric)
-    # Normalize metrics and create composite score
+   
     normalized = df[['avg_reward', 'avg_response_time']].copy()
     normalized['avg_reward'] = (normalized['avg_reward'] - normalized['avg_reward'].min()) / \
                                (normalized['avg_reward'].max() - normalized['avg_reward'].min())
@@ -164,7 +160,6 @@ def generate_summary_report():
         ""
     ]
     
-    # Try to load various metrics
     try:
         import json
         with open('logs/dqn_metrics.json', 'r') as f:
@@ -182,7 +177,7 @@ def generate_summary_report():
     except:
         pass
     
-    # Benchmark results
+  
     try:
         df = pd.read_csv('logs/benchmark_results.csv', index_col=0)
         
@@ -202,7 +197,7 @@ def generate_summary_report():
     
     report_text = "\n".join(report_lines)
     
-    # Save to file
+   
     with open('logs/summary_report.txt', 'w') as f:
         f.write(report_text)
     
@@ -213,7 +208,7 @@ def generate_summary_report():
 if __name__ == '__main__':
     setup_logger('logs/reporting.log')
     
-    # Generate all reports
+    
     try:
         generate_training_report()
     except Exception as e:

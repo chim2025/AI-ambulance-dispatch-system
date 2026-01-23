@@ -9,60 +9,245 @@
     "Nnamdi Azikiwe University Teaching Hospital",
     "Federal Medical Centre Abeokuta",
     "Holy Family Catholic Hospital",
-    "St. Nicholas Hospital Lagos"
+    "St. Nicholas Hospital Lagos",
+    "Reddington Hospital Lagos",
+    "Eko Hospital",
+    "Lagos Island Maternity Hospital",
+    "Randle General Hospital"
   ],
+  
   "hospital_specialties": [
-    ["general","trauma"],
-    ["general","cardiac"],
-    ["general","stroke"],
-    ["general","trauma","cardiac"],
-    ["general","pediatrics"]
+    ["general","trauma","emergency"],
+    ["general","cardiac","emergency"],
+    ["general","stroke","emergency"],
+    ["general","trauma","cardiac","emergency"],
+    ["general","pediatrics","emergency"]
   ],
+  
   "location_types": ["residential","commercial","street","public_facility","industrial"],
+  
   "caller_relationships": ["self","family","friend","bystander","healthcare_worker"],
-  "symptoms": ["chest pain","difficulty breathing","unconscious","severe bleeding","broken bone","stroke symptoms","allergic reaction","cardiac arrest","seizure","fall injury","abdominal pain","head injury","death"],
-  "severity_categories": [
-    {"symptoms":["cardiac arrest","unconscious","stroke symptoms"], "severity_levels":[2,3], "weights":[0.3,0.7]},
-    {"symptoms":["chest pain","difficulty breathing","severe bleeding"], "severity_levels":[1,2,3], "weights":[0.2,0.5,0.3]},
-    {"symptoms":["broken bone","allergic reaction","seizure","fall injury","abdominal pain","head injury","death"], "severity_levels":[0,1,2], "weights":[0.4,0.5,0.1]}
+  
+  "symptoms": [
+    "cardiac_arrest",
+    "respiratory_arrest",
+    "severe_hemorrhage",
+    "unconscious_unresponsive",
+    "chest_pain_cardiac",
+    "stroke_symptoms",
+    "severe_breathing_difficulty",
+    "severe_allergic_reaction",
+    "active_seizure",
+    "moderate_chest_pain",
+    "suspected_major_fracture",
+    "severe_abdominal_pain",
+    "moderate_breathing_difficulty",
+    "minor_head_injury",
+    "simple_fracture",
+    "sprain_strain",
+    "mild_allergic_reaction",
+    "minor_laceration",
+    "mild_abdominal_pain"
   ],
+  
+  "severity_categories": [
+    {
+      "name": "level_1_resuscitation",
+      "symptoms": [
+        "cardiac_arrest",
+        "respiratory_arrest", 
+        "severe_hemorrhage",
+        "unconscious_unresponsive"
+      ],
+      "severity_levels": [5],
+      "weights": [1.0],
+      "criticality": "life_threatening",
+      "dispatch_probability": 1.0,
+      "response_time_target_minutes": 5
+    },
+    {
+      "name": "level_2_emergent",
+      "symptoms": [
+        "chest_pain_cardiac",
+        "stroke_symptoms",
+        "severe_breathing_difficulty",
+        "severe_allergic_reaction",
+        "active_seizure"
+      ],
+      "severity_levels": [4, 5],
+      "weights": [0.7, 0.3],
+      "criticality": "emergent",
+      "dispatch_probability": 0.95,
+      "response_time_target_minutes": 10
+    },
+    {
+      "name": "level_3_urgent",
+      "symptoms": [
+        "moderate_chest_pain",
+        "suspected_major_fracture",
+        "severe_abdominal_pain",
+        "moderate_breathing_difficulty",
+        "minor_head_injury"
+      ],
+      "severity_levels": [3, 4],
+      "weights": [0.7, 0.3],
+      "criticality": "urgent",
+      "dispatch_probability": 0.75,
+      "response_time_target_minutes": 20
+    },
+    {
+      "name": "level_4_less_urgent",
+      "symptoms": [
+        "simple_fracture",
+        "sprain_strain",
+        "mild_allergic_reaction",
+        "minor_laceration",
+        "mild_abdominal_pain"
+      ],
+      "severity_levels": [2, 3],
+      "weights": [0.8, 0.2],
+      "criticality": "less_urgent",
+      "dispatch_probability": 0.40,
+      "response_time_target_minutes": 40
+    }
+  ],
+  
+  "survival_rates": {
+    "level_1_resuscitation": {
+      "0-5_min": 0.75,
+      "5-10_min": 0.50,
+      "10-15_min": 0.30,
+      "15-20_min": 0.15,
+      "20+_min": 0.08
+    },
+    "level_2_emergent": {
+      "0-10_min": 0.95,
+      "10-20_min": 0.85,
+      "20-30_min": 0.65,
+      "30-40_min": 0.45,
+      "40+_min": 0.30
+    },
+    "level_3_urgent": {
+      "0-20_min": 0.98,
+      "20-40_min": 0.92,
+      "40-60_min": 0.87,
+      "60+_min": 0.82
+    },
+    "level_4_less_urgent": {
+      "0-30_min": 0.99,
+      "30-60_min": 0.98,
+      "60-90_min": 0.97,
+      "90+_min": 0.96
+    }
+  },
+  
   "traffic": {
     "rush_hours": [7,8,9,17,18,19],
     "night_hours": [0,1,2,3,4,5],
-    "rush_mean": 25, "rush_std": 10,
-    "night_mean": 50, "night_std": 5,
-    "day_mean": 40, "day_std": 8,
-    "rush_congestion_range": [0.6,0.9],
-    "night_congestion_range": [0.1,0.3],
-    "day_congestion_range": [0.3,0.6],
+    "rush_mean": 25,
+    "rush_std": 10,
+    "night_mean": 50,
+    "night_std": 5,
+    "day_mean": 40,
+    "day_std": 8,
     "weekend_speed_factor": 1.2,
-    "weekend_congestion_factor": 0.7,
     "min_speed": 10,
     "max_speed": 60
   },
+  
   "num_road_segments": 100,
+  
   "transcript_templates": {
-    "weights": {"neutral":0.3,"mild_local":0.5,"strong_local":0.2},
     "neutral": {
-      "intros": ["This is {caller_name}, I am calling as the {relationship}.","Hello, this is {caller_name}. I am the {relationship} calling."],
-      "symptoms": ["The patient is experiencing {symptom}.","{symptom} was detected suddenly."],
-      "conditions": ["Condition is serious.","It is stable but requires support."],
-      "locations": ["at home","at the office","at a public place"],
-      "urgency": ["Please send help immediately.","Urgent support is required."]
+      "intros": [
+        "This is {caller_name}, I am calling as the {relationship}.",
+        "Hello, this is {caller_name}. I am the {relationship} calling."
+      ],
+      "symptoms": {
+        "cardiac_arrest": "The patient is not breathing and has no pulse.",
+        "respiratory_arrest": "The patient has stopped breathing.",
+        "severe_hemorrhage": "There is severe uncontrolled bleeding.",
+        "unconscious_unresponsive": "The patient is unconscious and not responding.",
+        "chest_pain_cardiac": "The patient has severe chest pain radiating to the arm.",
+        "stroke_symptoms": "The patient has sudden weakness on one side and slurred speech.",
+        "severe_breathing_difficulty": "The patient cannot breathe properly and is gasping.",
+        "severe_allergic_reaction": "The patient is having a severe allergic reaction with swelling.",
+        "active_seizure": "The patient is having a seizure right now.",
+        "moderate_chest_pain": "The patient has chest pain that started an hour ago.",
+        "suspected_major_fracture": "The patient has a badly broken leg with bone visible.",
+        "severe_abdominal_pain": "The patient has severe sharp abdominal pain.",
+        "moderate_breathing_difficulty": "The patient is having some difficulty breathing.",
+        "minor_head_injury": "The patient hit their head but is conscious.",
+        "simple_fracture": "The patient has a broken wrist.",
+        "sprain_strain": "The patient twisted their ankle badly.",
+        "mild_allergic_reaction": "The patient has a rash and mild swelling.",
+        "minor_laceration": "The patient has a cut that needs stitches.",
+        "mild_abdominal_pain": "The patient has stomach pain."
+      },
+      "conditions": [
+        "Condition is critical.",
+        "Condition is serious.",
+        "It is stable but requires urgent support.",
+        "Situation needs immediate attention."
+      ],
+      "locations": [
+        "at home",
+        "at the office",
+        "at a public place",
+        "on the street"
+      ],
+      "urgency": [
+        "Please send help immediately!",
+        "We need an ambulance right now!",
+        "Urgent support is required.",
+        "Please come as fast as possible."
+      ]
     },
+    
     "mild_local": {
-      "intros": ["Hello, this is {caller_name}, I am the {relationship}.","{caller_name} here, {relationship} of the patient."],
-      "symptoms": ["We just noticed {symptom}.","My {relationship} is showing signs of {symptom}."],
-      "conditions": ["It is getting worse.","We are worried, condition is not okay."],
-      "locations": ["inside house","for office","around market area"],
-      "urgency": ["We need ambulance now.","Please come quickly."]
-    },
-    "strong_local": {
-      "intros": ["Abeg this na {caller_name}, I be {relationship}!","{caller_name} dey talk, na me be {relationship}!"],
-      "symptoms": ["Person don start {symptom}.","{relationship} no dey breathe well, e be like {symptom}."],
-      "conditions": ["E don red!","E don critical well-well!"],
-      "locations": ["for street side","for express","inside compound"],
-      "urgency": ["Abeg ambulance run come!","Make una come quick abeg!"]
+      "intros": [
+        "Hello, this is {caller_name}, I am the {relationship}.",
+        "{caller_name} here, {relationship} of the patient."
+      ],
+      "symptoms": {
+        "cardiac_arrest": "Person don stop breathing, no pulse at all!",
+        "respiratory_arrest": "E no fit breathe again!",
+        "severe_hemorrhage": "Blood dey comot plenty, we no fit stop am!",
+        "unconscious_unresponsive": "Person just collapse, e no dey respond at all!",
+        "chest_pain_cardiac": "E get serious chest pain wey dey go the arm.",
+        "stroke_symptoms": "One side of body don weak suddenly, mouth don bend.",
+        "severe_breathing_difficulty": "E no fit catch breath, e dey gasp for air.",
+        "severe_allergic_reaction": "Body don swell up after eating something.",
+        "active_seizure": "Person dey shake well well now.",
+        "moderate_chest_pain": "E get chest pain since morning.",
+        "suspected_major_fracture": "Leg don break badly, bone dey show.",
+        "severe_abdominal_pain": "Belle dey pain am seriously.",
+        "moderate_breathing_difficulty": "E dey find am hard to breathe small.",
+        "minor_head_injury": "E hit head but e still dey conscious.",
+        "simple_fracture": "Hand don break.",
+        "sprain_strain": "Leg don twist badly.",
+        "mild_allergic_reaction": "Body get small rash.",
+        "minor_laceration": "E get cut wey need stitches.",
+        "mild_abdominal_pain": "Belle dey worry am small."
+      },
+      "conditions": [
+        "E don red!",
+        "Condition no good at all.",
+        "We dey worry, e dey serious.",
+        "E need urgent help."
+      ],
+      "locations": [
+        "for house",
+        "for office",
+        "for market area",
+        "for street side"
+      ],
+      "urgency": [
+        "Abeg ambulance run come quick!",
+        "Make una come now now!",
+        "We need help sharp sharp!",
+        "Please come fast!"
+      ]
     }
   }
 }

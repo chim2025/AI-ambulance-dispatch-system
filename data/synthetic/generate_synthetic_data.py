@@ -1,7 +1,4 @@
 
-# FILE: data/synthetic/generate_synthetic_data.py
-
-
 import pandas as pd
 import numpy as np
 from datetime import datetime, timedelta
@@ -27,7 +24,7 @@ def generate_emergency_calls(num_calls=10000):
     caller_relationships = ['self', 'family', 'friend', 'bystander', 'healthcare_worker']
     
     for i in range(num_calls):
-        # Time distribution (more calls during day, fewer at night)
+       
         hour = int(np.random.normal(14, 6) % 24)
         call_time = start_date + timedelta(
             days=random.randint(0, 365),
@@ -36,7 +33,7 @@ def generate_emergency_calls(num_calls=10000):
             seconds=random.randint(0, 59)
         )
         
-        # Severity based on symptoms and time
+       
         symptom = random.choice(symptoms)
         
         if symptom in ['cardiac arrest', 'unconscious', 'stroke symptoms']:
@@ -46,7 +43,7 @@ def generate_emergency_calls(num_calls=10000):
         else:
             severity = random.choice([0, 1, 2], p=[0.4, 0.5, 0.1])
         
-        # Generate transcript
+       
         transcript_templates = [
             f"Patient experiencing {symptom}, needs immediate help",
             f"Emergency! Someone has {symptom}",
@@ -79,7 +76,7 @@ def generate_traffic_data(num_records=50000):
     data = []
     start_date = datetime(2023, 1, 1)
     
-    # 100 road segments
+   
     for segment_id in range(100):
         for i in range(num_records // 100):
             timestamp = start_date + timedelta(
@@ -91,18 +88,18 @@ def generate_traffic_data(num_records=50000):
             hour = timestamp.hour
             day_of_week = timestamp.weekday()
             
-            # Traffic patterns
-            if hour in [7, 8, 9, 17, 18, 19]:  # Rush hours
+            
+            if hour in [7, 8, 9, 17, 18, 19]: 
                 avg_speed = np.random.normal(25, 10)
                 congestion = np.random.uniform(0.6, 0.9)
-            elif 0 <= hour <= 5:  # Night
+            elif 0 <= hour <= 5:  
                 avg_speed = np.random.normal(50, 5)
                 congestion = np.random.uniform(0.1, 0.3)
-            else:  # Regular hours
+            else:  
                 avg_speed = np.random.normal(40, 8)
                 congestion = np.random.uniform(0.3, 0.6)
             
-            # Weekend adjustment
+           
             if day_of_week >= 5:
                 avg_speed *= 1.2
                 congestion *= 0.7
@@ -114,7 +111,7 @@ def generate_traffic_data(num_records=50000):
                 'timestamp': timestamp,
                 'average_speed': avg_speed,
                 'congestion_level': congestion,
-                'travel_time': 1000 / avg_speed * 3.6,  # seconds
+                'travel_time': 1000 / avg_speed * 3.6,  
                 'hour': hour,
                 'day_of_week': day_of_week,
                 'is_weekend': int(day_of_week >= 5)

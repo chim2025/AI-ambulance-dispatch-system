@@ -1,0 +1,36 @@
+[
+  {
+    "case_id":"CS001",
+    "presentation":"55-year-old male with sudden onset chest pain",
+    "symptoms":[
+      "chest pain",
+      "diaphoresis",
+      "nausea"
+    ],
+    "diagnosis":"STEMI (ST-elevation myocardial infarction)",
+    "initial_vitals":{
+      "bp":"140\/90",
+      "hr":"110",
+      "rr":"22",
+      "spo2":"94%"
+    },
+    "treatment_timeline":"8 minutes to first ECG, 45 minutes to cath lab",
+    "outcome":"survived",
+    "source":"Medical case database (anonymized)",
+    "last_known_well":null
+  },
+  {
+    "case_id":"CS002",
+    "presentation":"68-year-old female found unresponsive",
+    "symptoms":[
+      "unconscious",
+      "abnormal breathing"
+    ],
+    "diagnosis":"Ischemic stroke",
+    "initial_vitals":null,
+    "treatment_timeline":"15 minutes response time, thrombolysis given at 90 minutes",
+    "outcome":"survived with deficits",
+    "source":"Medical case database (anonymized)",
+    "last_known_well":"2 hours ago"
+  }
+]

@@ -1,44 +1,33 @@
-# ============================================================
-# FILE: src/environment/city_graph.py
-# ============================================================
+
 
 import networkx as nx
 import numpy as np
 
 
 def create_city_graph(num_nodes=100, seed=42):
-    """
-    Create a synthetic city road network graph
-    
-    Args:
-        num_nodes: Number of intersections/nodes
-        seed: Random seed for reproducibility
-    
-    Returns:
-        NetworkX graph representing the city
-    """
+  
     np.random.seed(seed)
     
-    # Create a grid-like structure with some randomness
+   
     grid_size = int(np.sqrt(num_nodes))
     G = nx.grid_2d_graph(grid_size, grid_size)
     
-    # Convert to simple graph with integer nodes
+ 
     H = nx.convert_node_labels_to_integers(G)
     
-    # Add edges with random weights (travel times)
+  
     for u, v in H.edges():
-        # Base travel time (30-120 seconds)
+       
         base_time = np.random.uniform(30, 120)
         
-        # Distance (500-2000 meters)
+      
         distance = np.random.uniform(500, 2000)
         
         H[u][v]['travel_time'] = base_time
         H[u][v]['length'] = distance
-        H[u][v]['speed_limit'] = distance / base_time * 3.6  # km/h
+        H[u][v]['speed_limit'] = distance / base_time * 3.6  
     
-    # Add some random shortcuts (to make it less grid-like)
+  
     num_shortcuts = num_nodes // 10
     nodes = list(H.nodes())
     

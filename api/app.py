@@ -7,8 +7,6 @@ import torch
 import numpy as np
 from pathlib import Path
 import sys
-
-# Add parent directory to path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.rl_agents.dqn_agent import DQNAgent
@@ -17,14 +15,14 @@ from src.environment.dispatch_env import AmbulanceDispatchEnvironment
 from src.environment.city_graph import create_city_graph
 from src.ml_models.severity_classifier import SeverityClassifier
 
-# Initialize FastAPI
+
 app = FastAPI(
     title="AI Ambulance Dispatch API",
     description="Intelligent emergency dispatch system using AI routing",
     version="1.0.0"
 )
 
-# Enable CORS
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -33,13 +31,13 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Global variables for models
+
 agent = None
 classifier = None
 env = None
 
 
-# Pydantic models
+
 class EmergencyRequest(BaseModel):
     location: dict
     transcript: str
@@ -67,7 +65,7 @@ async def startup_event():
     """Load models on startup"""
     global agent, classifier, env
     
-    # Load severity classifier
+   
     classifier = SeverityClassifier()
     try:
         classifier.load('models/saved_models/severity_classifier.pkl')
@@ -75,7 +73,7 @@ async def startup_event():
     except:
         print("Warning: Severity classifier not found")
     
-    # Load RL agent (try DQN first, then PPO)
+  
     city_graph = create_city_graph()
     env = AmbulanceDispatchEnvironment(city_graph)
     
@@ -107,40 +105,31 @@ async def root():
 
 @app.post("/dispatch", response_model=DispatchResponse)
 async def dispatch_ambulance(request: EmergencyRequest):
-    """
-    Dispatch an ambulance to an emergency location
     
-    Args:
-        request: Emergency request with location and details
-    
-    Returns:
-        Dispatch response with ambulance assignment and ETA
-    """
     if agent is None or env is None:
         raise HTTPException(status_code=503, detail="Agent not loaded")
     
-    # Classify severity
-    severity = 2  # Default
+  
+    severity = 2  
     confidence = 0.5
     
     if classifier is not None:
-        # TODO: Extract features from request and predict severity
+    
         pass
     
-    # Get current state
+ 
     state = env.get_state()
-    
-    # Select ambulance using RL agent
+
     if isinstance(agent, DQNAgent):
         ambulance_id = agent.select_action(state, explore=False)
     else:  # PPO
         action, _, _ = agent.select_action(state)
         ambulance_id = action
     
-    # Calculate ETA (simplified)
-    eta = np.random.uniform(300, 900)  # 5-15 minutes
+
+    eta = np.random.uniform(300, 900) 
     
-    # Generate route (simplified)
+
     route = [
         {"lat": request.location["lat"], "lon": request.location["lon"]},
         {"lat": request.location["lat"] + 0.01, "lon": request.location["lon"] + 0.01}

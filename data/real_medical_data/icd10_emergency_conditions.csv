@@ -1,0 +1,23 @@
+icd10_code,condition,category,severity,source
+I21,Acute myocardial infarction,Cardiovascular,5,ICD-10 WHO
+I46,Cardiac arrest,Cardiovascular,5,ICD-10 WHO
+I20,Angina pectoris,Cardiovascular,4,ICD-10 WHO
+I48,Atrial fibrillation,Cardiovascular,4,ICD-10 WHO
+I50,Heart failure,Cardiovascular,4,ICD-10 WHO
+J96,Respiratory failure,Respiratory,5,ICD-10 WHO
+J18,Pneumonia,Respiratory,4,ICD-10 WHO
+J45,Asthma,Respiratory,4,ICD-10 WHO
+J81,Pulmonary edema,Respiratory,4,ICD-10 WHO
+I63,Cerebral infarction (stroke),Cardiovascular,5,ICD-10 WHO
+I64,"Stroke, not specified",Cardiovascular,5,ICD-10 WHO
+G40,Epilepsy and seizures,Neurological,4,ICD-10 WHO
+S06,Intracranial injury,Trauma/Injury,5,ICD-10 WHO
+T14,Injury of unspecified body region,Trauma/Poisoning,3,ICD-10 WHO
+S72,Fracture of femur,Trauma/Injury,3,ICD-10 WHO
+S42,Fracture of shoulder and upper arm,Trauma/Injury,3,ICD-10 WHO
+T79,Certain early complications of trauma,Trauma/Poisoning,3,ICD-10 WHO
+R57,Shock,Symptoms/Signs,5,ICD-10 WHO
+T78,"Adverse effects, not elsewhere classified (allergic reactions)",Trauma/Poisoning,3,ICD-10 WHO
+R50,Fever of unknown origin,Symptoms/Signs,2,ICD-10 WHO
+R10,Abdominal and pelvic pain,Symptoms/Signs,2,ICD-10 WHO
+R55,Syncope and collapse,Symptoms/Signs,2,ICD-10 WHO

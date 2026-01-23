@@ -1,0 +1,8 @@
+symptom,description,red_flags,urgency,call_999,source
+chest_pain,"Sudden chest pain that spreads to arms, back, neck or jaw","['pain radiating to left arm', 'crushing sensation', 'shortness of breath']",life_threatening,True,NHS 111
+stroke_symptoms,"Face drooping, arm weakness, speech difficulty","['FAST test positive', 'sudden numbness', 'confusion']",life_threatening,True,NHS 111
+severe_breathing_difficulty,Severe difficulty breathing or gasping for air,"['blue lips', 'unable to complete sentences', 'breathing rate >30']",life_threatening,True,NHS 111
+severe_bleeding,Heavy bleeding that won't stop,"['spurting blood', 'blood soaking through bandages', 'large wound']",emergent,True,NHS 111
+unconscious,Person is unconscious or unresponsive,"['no response to voice or touch', 'not breathing normally']",life_threatening,True,NHS 111
+severe_allergic_reaction,Severe allergic reaction with swelling of face/throat,"['difficulty breathing', 'swelling of tongue/throat', 'rapid pulse']",life_threatening,True,NHS 111
+seizure,Person having a seizure that lasts more than 5 minutes,"['continuous seizure', 'first seizure ever', 'injury during seizure']",emergent,True,NHS 111

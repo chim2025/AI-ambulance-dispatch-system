@@ -1,0 +1,21 @@
+{
+  "severity_mapping": {
+    "2": 0,
+    "3": 1,
+    "4": 2,
+    "5": 3
+  },
+  "reverse_mapping": {
+    "0": 2,
+    "1": 3,
+    "2": 4,
+    "3": 5
+  },
+  "num_classes": 4,
+  "class_names": [
+    "Severity 2 (Class 0)",
+    "Severity 3 (Class 1)",
+    "Severity 4 (Class 2)",
+    "Severity 5 (Class 3)"
+  ]
+}

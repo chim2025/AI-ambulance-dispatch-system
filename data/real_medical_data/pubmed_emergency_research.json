@@ -1,0 +1,38 @@
+[
+  {
+    "query":"emergency ambulance response time survival",
+    "pmids":[
+      "41420002",
+      "41362108",
+      "41285682",
+      "41248153",
+      "41157249"
+    ],
+    "count":10,
+    "source":"PubMed NCBI"
+  },
+  {
+    "query":"prehospital care cardiac arrest outcomes",
+    "pmids":[
+      "41528193",
+      "41525070",
+      "41517254",
+      "41509536",
+      "41508151"
+    ],
+    "count":10,
+    "source":"PubMed NCBI"
+  },
+  {
+    "query":"emergency medical services response time mortality",
+    "pmids":[
+      "41504404",
+      "41477397",
+      "41411312",
+      "41399750",
+      "41364849"
+    ],
+    "count":10,
+    "source":"PubMed NCBI"
+  }
+]

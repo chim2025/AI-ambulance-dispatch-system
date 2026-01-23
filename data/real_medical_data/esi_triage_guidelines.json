@@ -1,0 +1,79 @@
+[
+  {
+    "esi_level":1,
+    "name":"Resuscitation",
+    "description":"Immediate life-threatening condition",
+    "examples":[
+      "Cardiac arrest",
+      "Respiratory arrest",
+      "Severe trauma with shock",
+      "Unresponsive",
+      "Severe hemorrhage"
+    ],
+    "response_time":"0 minutes (immediate)",
+    "resources_needed":"Multiple",
+    "survival_without_treatment":5,
+    "source":"ESI Version 4"
+  },
+  {
+    "esi_level":2,
+    "name":"Emergent",
+    "description":"High risk situation, severe pain\/distress",
+    "examples":[
+      "Chest pain (suspected MI)",
+      "Stroke symptoms",
+      "Severe asthma attack",
+      "Active seizure",
+      "Severe head injury"
+    ],
+    "response_time":"\u226410 minutes",
+    "resources_needed":"Multiple",
+    "survival_without_treatment":30,
+    "source":"ESI Version 4"
+  },
+  {
+    "esi_level":3,
+    "name":"Urgent",
+    "description":"Stable but needs multiple resources",
+    "examples":[
+      "Moderate abdominal pain",
+      "Suspected fracture",
+      "Moderate asthma",
+      "Vomiting\/diarrhea with dehydration"
+    ],
+    "response_time":"\u226430 minutes",
+    "resources_needed":"Multiple",
+    "survival_without_treatment":85,
+    "source":"ESI Version 4"
+  },
+  {
+    "esi_level":4,
+    "name":"Less Urgent",
+    "description":"Stable, one resource needed",
+    "examples":[
+      "Simple laceration needing sutures",
+      "Minor fracture",
+      "Mild allergic reaction",
+      "Sprain\/strain"
+    ],
+    "response_time":"\u226460 minutes",
+    "resources_needed":"One",
+    "survival_without_treatment":95,
+    "source":"ESI Version 4"
+  },
+  {
+    "esi_level":5,
+    "name":"Non-urgent",
+    "description":"Stable, no resources needed immediately",
+    "examples":[
+      "Minor rash",
+      "Cold symptoms",
+      "Chronic pain (stable)",
+      "Prescription refill"
+    ],
+    "response_time":"\u2264120 minutes",
+    "resources_needed":"None\/Minimal",
+    "survival_without_treatment":99,
+    "source":"ESI Version 4"
+  }
+]

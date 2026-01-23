@@ -1,10 +1,4 @@
-# ============================================================
-# FILE: scripts/setup_environment.sh
-# ============================================================
 
-#!/bin/bash
-
-# Setup script for AI Ambulance Dispatch System
 
 echo "Setting up AI Ambulance Dispatch System..."
 

@@ -1,6 +1,3 @@
-# ============================================================
-# FILE: evaluation/benchmark.py
-# ============================================================
 
 import sys
 import time
@@ -31,22 +28,22 @@ class BaselineDispatcher:
         self.last_ambulance = 0
     
     def select_ambulance(self, state, ambulances):
-        """Select ambulance based on strategy"""
+      
         available = [i for i, amb in enumerate(ambulances) 
                     if amb['status'] == 'available']
         
         if not available:
-            return 0  # Fallback
+            return 0 
         
         if self.strategy == 'random':
             return np.random.choice(available)
         
         elif self.strategy == 'nearest':
-            # Simple: choose first available (would need distance calc for real)
+           
             return available[0]
         
         elif self.strategy == 'round_robin':
-            # Round robin through available ambulances
+       
             while self.last_ambulance not in available:
                 self.last_ambulance = (self.last_ambulance + 1) % len(ambulances)
             
@@ -58,7 +55,7 @@ class BaselineDispatcher:
 
 
 def benchmark_baseline(strategy='nearest', num_episodes=100):
-    """Benchmark baseline dispatcher"""
+   
     logger.info(f"Benchmarking baseline ({strategy}) dispatcher...")
     
     graph = create_city_graph()
@@ -76,7 +73,7 @@ def benchmark_baseline(strategy='nearest', num_episodes=100):
         episode_reward = 0
         done = False
         
-        # Generate initial emergencies
+        
         for _ in range(3):
             env.generate_emergency()
         
@@ -84,7 +81,7 @@ def benchmark_baseline(strategy='nearest', num_episodes=100):
             if np.random.random() < 0.2:
                 env.generate_emergency()
             
-            # Baseline action selection
+          
             action = dispatcher.select_ambulance(state, env.ambulances)
             
             state, reward, done, info = env.step(action)
@@ -114,23 +111,20 @@ def benchmark_all(num_episodes=100):
     
     results = {}
     
-    # Baseline methods
     for strategy in ['nearest', 'random', 'round_robin']:
         summary, _ = benchmark_baseline(strategy, num_episodes)
         results[f'baseline_{strategy}'] = summary
     
-    # RL agents (if available)
     try:
         from evaluation.evaluate_models import evaluate_rl_agent
         
-        # DQN
         try:
             summary, _ = evaluate_rl_agent('dqn', num_episodes=num_episodes)
             results['dqn'] = summary
         except:
             logger.warning("DQN model not found")
         
-        # PPO
+     
         try:
             summary, _ = evaluate_rl_agent('ppo', num_episodes=num_episodes)
             results['ppo'] = summary
@@ -139,7 +133,6 @@ def benchmark_all(num_episodes=100):
     except:
         logger.warning("Could not evaluate RL agents")
     
-    # Create comparison table
     import pandas as pd
     df = pd.DataFrame(results).T
     
@@ -149,7 +142,7 @@ def benchmark_all(num_episodes=100):
     logger.info(df.to_string())
     logger.info("="*70)
     
-    # Save results
+  
     df.to_csv('logs/benchmark_results.csv')
     logger.info("\nResults saved to logs/benchmark_results.csv")
     
@@ -157,7 +150,7 @@ def benchmark_all(num_episodes=100):
 
 
 def performance_profiling(agent, env, num_episodes=10):
-    """Profile agent performance"""
+
     logger.info("Profiling agent performance...")
     
     total_time = 0
@@ -170,7 +163,7 @@ def performance_profiling(agent, env, num_episodes=10):
         env.generate_emergency()
         
         while not done:
-            # Time action selection
+          
             start = time.time()
             
             if isinstance(agent, DQNAgent):
