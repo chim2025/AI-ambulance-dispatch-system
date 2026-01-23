@@ -1,6 +1,3 @@
-# ============================================================
-# FILE: src/ml_models/severity_classifier.py
-# ============================================================
 
 import numpy as np
 import pandas as pd
@@ -15,20 +12,14 @@ logger = logging.getLogger(__name__)
 
 
 class SeverityClassifier:
-    """
-    Emergency severity classification model
-    
-    Handles conversion between medical ESI severity scale and ML model classes:
-    - Medical ESI: 2, 3, 4, 5 (where 5 = most severe)
-    - ML Classes: 0, 1, 2, 3 (0-indexed for XGBoost)
-    """
+ 
     
     def __init__(self, model_params=None):
         self.model = None
         self.label_encoders = {}
         self.feature_names = []
-        self.severity_mapping = {}  # ESI -> ML class
-        self.reverse_mapping = {}   # ML class -> ESI
+        self.severity_mapping = {}  
+        self.reverse_mapping = {}   
         
         self.params = model_params or {
             'max_depth': 6,
@@ -44,7 +35,7 @@ class SeverityClassifier:
         """Prepare emergency call data for training"""
         df = df.copy()
         
-        # Extract features from call transcripts using NLP
+       
         if 'transcript' in df.columns:
             df['has_chest_pain'] = df['transcript'].str.contains(
                 'chest|heart', case=False, na=False
@@ -65,7 +56,7 @@ class SeverityClassifier:
                 'stroke|face droop|slurred', case=False, na=False
             ).astype(int)
         
-        # Time-based features
+       
         if 'call_time' in df.columns:
             df['call_time'] = pd.to_datetime(df['call_time'])
             df['hour'] = df['call_time'].dt.hour
@@ -74,7 +65,7 @@ class SeverityClassifier:
             df['is_rush_hour'] = df['hour'].isin([7, 8, 9, 17, 18, 19]).astype(int)
             df['is_night'] = df['hour'].between(22, 6).astype(int)
         
-        # Encode categorical variables
+        
         categorical_cols = ['location_type', 'caller_relationship']
         for col in categorical_cols:
             if col in df.columns:
@@ -91,7 +82,7 @@ class SeverityClassifier:
         """Train severity classification model"""
         logger.info("Training severity classifier...")
         
-        # Store feature names
+        
         if isinstance(X_train, pd.DataFrame):
             self.feature_names = X_train.columns.tolist()
             X_train = X_train.values
@@ -99,7 +90,7 @@ class SeverityClassifier:
         if X_val is not None and isinstance(X_val, pd.DataFrame):
             X_val = X_val.values
         
-        # Verify classes are 0-indexed
+        
         unique_classes = np.unique(y_train)
         logger.info(f"Training on classes: {unique_classes}")
         
@@ -109,24 +100,24 @@ class SeverityClassifier:
                 f"Expected: {np.arange(len(unique_classes))}"
             )
         
-        # Update num_class parameter
+       
         num_classes = len(unique_classes)
         if self.params.get('num_class') != num_classes:
             logger.info(f"Updating num_class from {self.params.get('num_class')} to {num_classes}")
             self.params['num_class'] = num_classes
         
-        # Handle class imbalance
+        
         class_counts = np.bincount(y_train)
         logger.info(f"Class distribution: {class_counts}")
         
-        # Calculate sample weights for imbalanced classes
+     
         total_samples = len(y_train)
         class_weights = total_samples / (num_classes * class_counts)
         sample_weights = class_weights[y_train]
         
         logger.info(f"Class weights: {class_weights}")
         
-        # Create and train model
+      
         self.model = xgb.XGBClassifier(**self.params)
         
         eval_set = [(X_train, y_train)]
@@ -137,7 +128,7 @@ class SeverityClassifier:
             X_train, y_train,
             sample_weight=sample_weights,
             eval_set=eval_set,
-            verbose=False  # Set to True for detailed training logs
+            verbose=False 
         )
         
         logger.info("Training completed")
@@ -164,7 +155,7 @@ class SeverityClassifier:
             logger.warning("No reverse mapping available. Returning ML class predictions.")
             return ml_predictions
         
-        # Convert ML classes back to medical severity
+       
         medical_predictions = np.array([
             self.reverse_mapping.get(pred, pred) 
             for pred in ml_predictions
@@ -184,7 +175,7 @@ class SeverityClassifier:
         predictions = self.model.predict(X)
         confidence = np.max(probabilities, axis=1)
         
-        # Also provide medical severity if mapping available
+       
         medical_predictions = None
         if self.reverse_mapping:
             medical_predictions = np.array([
@@ -193,8 +184,8 @@ class SeverityClassifier:
             ])
         
         return {
-            'predictions': predictions,  # ML classes
-            'medical_severity': medical_predictions,  # Medical ESI values
+            'predictions': predictions, 
+            'medical_severity': medical_predictions,  
             'confidence': confidence,
             'probabilities': probabilities
         }
@@ -203,7 +194,7 @@ class SeverityClassifier:
         """Evaluate model performance"""
         predictions = self.predict(X_test)
         
-        # Create target names
+       
         if self.reverse_mapping:
             target_names = [
                 f"Severity {self.reverse_mapping.get(i, i)} (Class {i})" 
@@ -218,8 +209,7 @@ class SeverityClassifier:
         print("\nConfusion Matrix:")
         cm = confusion_matrix(y_test, predictions)
         print(cm)
-        
-        # Print confusion matrix with labels
+       
         print("\nConfusion Matrix (with labels):")
         print(f"{'':10s}", end='')
         for i in sorted(np.unique(y_test)):

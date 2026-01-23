@@ -1,6 +1,3 @@
-# ============================================================
-# FILE: src/ml_models/model_utils.py
-# ============================================================
 
 import torch
 import numpy as np
@@ -105,12 +102,7 @@ class EarlyStopping:
     """Early stopping to prevent overfitting"""
     
     def __init__(self, patience=10, min_delta=0, mode='min'):
-        """
-        Args:
-            patience: Number of epochs to wait
-            min_delta: Minimum change to qualify as improvement
-            mode: 'min' for loss, 'max' for accuracy
-        """
+      
         self.patience = patience
         self.min_delta = min_delta
         self.mode = mode

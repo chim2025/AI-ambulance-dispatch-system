@@ -1,7 +1,3 @@
-# ============================================================
-# FILE: src/rl_agents/ppo_agent.py
-# ============================================================
-
 import torch
 import torch.nn.functional as F
 import numpy as np
@@ -18,7 +14,7 @@ class PPOAgent:
         self.state_dim = state_dim
         self.action_dim = action_dim
         
-        # Load config
+      
         config = config or {}
         self.learning_rate = config.get('learning_rate', 0.0003)
         self.gamma = config.get('gamma', 0.99)
@@ -27,14 +23,14 @@ class PPOAgent:
         self.value_coef = config.get('value_coef', 0.5)
         self.entropy_coef = config.get('entropy_coef', 0.01)
         
-        # Policy network
+       
         self.policy = ActorCritic(state_dim, action_dim)
         self.optimizer = torch.optim.Adam(
             self.policy.parameters(), 
             lr=self.learning_rate
         )
         
-        # Memory for episode
+        
         self.memory = {
             'states': [],
             'actions': [],
@@ -63,7 +59,7 @@ class PPOAgent:
         self.memory['dones'].append(done)
     
     def compute_returns(self):
-        """Compute discounted returns and advantages (GAE)"""
+        
         returns = []
         advantages = []
         
@@ -80,7 +76,7 @@ class PPOAgent:
             returns.insert(0, R)
             advantages.insert(0, R - value.item())
         
-        # Normalize advantages
+       
         advantages = torch.tensor(advantages, dtype=torch.float32)
         if len(advantages) > 1:
             advantages = (advantages - advantages.mean()) / (advantages.std() + 1e-8)
@@ -94,29 +90,29 @@ class PPOAgent:
         if len(self.memory['states']) == 0:
             return None
         
-        # Prepare tensors
+       
         old_states = torch.FloatTensor(np.array(self.memory['states']))
         old_actions = torch.LongTensor(self.memory['actions'])
         old_log_probs = torch.stack(self.memory['log_probs']).detach()
         
-        # Compute returns and advantages
+      
         returns, advantages = self.compute_returns()
         
         total_loss = 0
         
-        # PPO update for k epochs
+       
         for epoch in range(self.k_epochs):
-            # Evaluate actions
+        
             log_probs, state_values, entropy = self.policy.evaluate(old_states, old_actions)
             
-            # Compute ratios
+           
             ratios = torch.exp(log_probs - old_log_probs)
             
-            # Clipped surrogate loss
+          
             surr1 = ratios * advantages
             surr2 = torch.clamp(ratios, 1 - self.eps_clip, 1 + self.eps_clip) * advantages
             
-            # Total loss
+           
             actor_loss = -torch.min(surr1, surr2).mean()
             critic_loss = F.mse_loss(state_values.squeeze(), returns)
             entropy_loss = -entropy.mean()
@@ -127,7 +123,7 @@ class PPOAgent:
                 self.entropy_coef * entropy_loss
             )
             
-            # Optimize
+           
             self.optimizer.zero_grad()
             loss.backward()
             torch.nn.utils.clip_grad_norm_(self.policy.parameters(), 0.5)
@@ -135,7 +131,7 @@ class PPOAgent:
             
             total_loss += loss.item()
         
-        # Clear memory
+        #
         for key in self.memory:
             self.memory[key].clear()
         

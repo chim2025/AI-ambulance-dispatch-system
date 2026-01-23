@@ -6,11 +6,11 @@ from pathlib import Path
 def setup_logger(log_file=None, level=logging.INFO):
     """Setup logging configuration"""
     
-    # Create logs directory if it doesn't exist
+   
     if log_file:
         Path(log_file).parent.mkdir(parents=True, exist_ok=True)
     
-    # Configure logging
+  
     handlers = [logging.StreamHandler(sys.stdout)]
     
     if log_file:
@@ -22,6 +22,6 @@ def setup_logger(log_file=None, level=logging.INFO):
         handlers=handlers
     )
     
-    # Suppress verbose libraries
+   
     logging.getLogger('matplotlib').setLevel(logging.WARNING)
     logging.getLogger('PIL').setLevel(logging.WARNING)

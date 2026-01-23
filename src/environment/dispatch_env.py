@@ -1,6 +1,3 @@
-# ============================================================
-# FILE: src/environment/dispatch_env.py
-# ============================================================
 
 import numpy as np
 import networkx as nx
@@ -29,17 +26,17 @@ class AmbulanceDispatchEnvironment:
         self.num_hospitals = config.get('num_hospitals', 5)
         self.max_steps = config.get('max_steps', 200)
         
-        # Initialize components
+       
         self.ambulances = []
         self.hospitals = []
         self.active_emergencies = []
         self.completed_dispatches = []
         
-        # State tracking
+        
         self.current_time = 0
         self.steps_taken = 0
         
-        # Statistics
+    
         self.total_response_time = 0
         self.total_emergencies = 0
         
@@ -99,7 +96,7 @@ class AmbulanceDispatchEnvironment:
         nodes = list(self.graph.nodes())
         location = np.random.choice(nodes)
         
-        # Time-based severity distribution
+      
         hour = self.current_time % 24
         if 22 <= hour or hour <= 6:
             severity = np.random.choice([2, 3], p=[0.6, 0.4])
@@ -123,34 +120,34 @@ class AmbulanceDispatchEnvironment:
         """Get current state representation"""
         state = []
         
-        # Ambulance states (3 features per ambulance)
+   
         for amb in self.ambulances:
             state.extend([
-                float(amb['position']) / len(self.graph.nodes),  # Normalized position
+                float(amb['position']) / len(self.graph.nodes), 
                 1.0 if amb['status'] == 'available' else 0.0,
                 amb['fuel']
             ])
         
-        # Emergency state (4 features)
+      
         if self.active_emergencies:
             emergency = self.active_emergencies[0]
             state.extend([
                 float(emergency['location']) / len(self.graph.nodes),
                 float(emergency['severity']) / 3.0,
-                float(self.current_time - emergency['time_called']) / 600.0,  # Normalized wait time
+                float(self.current_time - emergency['time_called']) / 600.0, 
                 1.0
             ])
         else:
             state.extend([0.0, 0.0, 0.0, 0.0])
         
-        # Hospital states (1 feature per hospital)
+      
         for hosp in self.hospitals:
             state.append(hosp['capacity'])
         
-        # Time features (2 features)
+      
         state.extend([
-            float(self.current_time % 24) / 24.0,  # Hour normalized
-            float((self.current_time // 24) % 7) / 7.0  # Day of week normalized
+            float(self.current_time % 24) / 24.0, 
+            float((self.current_time // 24) % 7) / 7.0  
         ])
         
         return np.array(state, dtype=np.float32)
@@ -167,43 +164,43 @@ class AmbulanceDispatchEnvironment:
         """
         self.steps_taken += 1
         
-        # Check if there are emergencies
+        
         if not self.active_emergencies:
-            # No emergency, small penalty
+            
             return self.get_state(), -1.0, False, {'no_emergency': True}
         
         emergency = self.active_emergencies[0]
         
-        # Validate action
+        
         if action >= len(self.ambulances) or action < 0:
             return self.get_state(), -10.0, False, {'error': 'invalid_action'}
         
         ambulance = self.ambulances[action]
         
-        # Check if ambulance is available
+        
         if ambulance['status'] != 'available':
             return self.get_state(), -5.0, False, {'error': 'ambulance_busy'}
         
-        # Calculate travel time and distance
+        
         travel_time, distance = self._calculate_route(
             ambulance['position'],
             emergency['location']
         )
         
-        # Update ambulance
+        
         ambulance['status'] = 'en_route'
         ambulance['current_emergency'] = emergency['id']
         ambulance['distance_traveled'] += distance
-        ambulance['fuel'] -= distance * 0.01  # Fuel consumption
+        ambulance['fuel'] -= distance * 0.01  
         
-        # Advance time
+       
         self.current_time += travel_time
         
-        # Calculate reward
+        
         response_time = self.current_time - emergency['time_called']
         reward = self._calculate_reward(emergency, ambulance, response_time)
         
-        # Complete dispatch
+        
         self.active_emergencies.pop(0)
         self.completed_dispatches.append({
             'emergency': emergency,
@@ -212,14 +209,14 @@ class AmbulanceDispatchEnvironment:
             'reward': reward
         })
         
-        # Update stats
+       
         self.total_response_time += response_time
         
-        # Reset ambulance
+        
         ambulance['status'] = 'available'
         ambulance['position'] = emergency['location']
         
-        # Check if episode is done
+       
         done = self.steps_taken >= self.max_steps
         
         info = {
@@ -252,26 +249,26 @@ class AmbulanceDispatchEnvironment:
             
             return travel_time, distance
         except (nx.NetworkXNoPath, nx.NodeNotFound):
-            # No path found, return penalty values
+           
             return 600.0, 10000.0
     
     def _calculate_reward(self, emergency, ambulance, response_time):
         """Calculate reward for dispatch decision"""
-        # Base penalty for response time
+     
         severity_weight = [1.0, 1.5, 2.0, 3.0][emergency['severity']]
         time_penalty = -(response_time / 60.0) * severity_weight
         
-        # Bonus for fast response
-        if response_time < 300:  # 5 minutes
+       
+        if response_time < 300:  
             time_penalty += 50
-        elif response_time < 480:  # 8 minutes
+        elif response_time < 480: 
             time_penalty += 25
         
-        # Penalty for very slow response
-        if response_time > 900:  # 15 minutes
+        
+        if response_time > 900: 
             time_penalty -= 50
         
-        # Fuel efficiency bonus
+        
         fuel_bonus = ambulance['fuel'] * 5
         
         return time_penalty + fuel_bonus

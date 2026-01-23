@@ -1,6 +1,4 @@
-# ============================================================
-# FILE: src/rl_agents/dqn_agent.py
-# ============================================================
+
 
 import torch
 import torch.nn.functional as F
@@ -47,7 +45,7 @@ class DQNAgent:
         self.state_dim = state_dim
         self.action_dim = action_dim
         
-        # Load config or use defaults
+       
         config = config or {}
         self.learning_rate = config.get('learning_rate', 0.001)
         self.gamma = config.get('gamma', 0.99)
@@ -57,22 +55,22 @@ class DQNAgent:
         self.batch_size = config.get('batch_size', 64)
         self.target_update_freq = config.get('target_update_freq', 10)
         
-        # Networks
+       
         self.policy_net = DQN(state_dim, action_dim)
         self.target_net = DQN(state_dim, action_dim)
         self.target_net.load_state_dict(self.policy_net.state_dict())
         self.target_net.eval()
         
-        # Optimizer
+        
         self.optimizer = torch.optim.Adam(
             self.policy_net.parameters(), 
             lr=self.learning_rate
         )
         
-        # Replay buffer
+        
         self.memory = ReplayBuffer(capacity=config.get('memory_size', 10000))
         
-        # Training stats
+    
         self.training_step = 0
         self.episode_count = 0
         
@@ -95,30 +93,30 @@ class DQNAgent:
         if len(self.memory) < self.batch_size:
             return None
         
-        # Sample batch
+      
         states, actions, rewards, next_states, dones = self.memory.sample(self.batch_size)
         
-        # Current Q values
+      
         current_q = self.policy_net(states).gather(1, actions.unsqueeze(1))
         
-        # Next Q values from target network (Double DQN)
+        
         with torch.no_grad():
-            # Select best action using policy network
+           
             next_actions = self.policy_net(next_states).argmax(1).unsqueeze(1)
-            # Evaluate using target network
+         
             next_q = self.target_net(next_states).gather(1, next_actions)
             target_q = rewards.unsqueeze(1) + (1 - dones.unsqueeze(1)) * self.gamma * next_q
         
-        # Compute loss
+     
         loss = F.smooth_l1_loss(current_q, target_q)
         
-        # Optimize
+     
         self.optimizer.zero_grad()
         loss.backward()
         torch.nn.utils.clip_grad_norm_(self.policy_net.parameters(), 1.0)
         self.optimizer.step()
         
-        # Decay epsilon
+        
         self.epsilon = max(self.epsilon_min, self.epsilon * self.epsilon_decay)
         
         self.training_step += 1

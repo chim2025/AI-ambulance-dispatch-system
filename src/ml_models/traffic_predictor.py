@@ -1,6 +1,4 @@
-# ============================================================
-# FILE: src/ml_models/traffic_predictor.py
-# ============================================================
+
 
 import torch
 import torch.nn as nn
@@ -27,14 +25,14 @@ class TrafficPredictor(nn.Module):
             dropout=dropout if num_layers > 1 else 0
         )
         
-        # Attention mechanism
+     
         self.attention = nn.MultiheadAttention(
             hidden_size, 
             num_heads=4,
             dropout=dropout
         )
         
-        # Output layers
+      
         self.fc = nn.Sequential(
             nn.Linear(hidden_size, 64),
             nn.ReLU(),
@@ -45,13 +43,13 @@ class TrafficPredictor(nn.Module):
         )
         
     def forward(self, x):
-        # x shape: (batch, sequence_length, features)
+   
         lstm_out, (hidden, cell) = self.lstm(x)
         
-        # Apply attention
+       
         attn_out, _ = self.attention(lstm_out, lstm_out, lstm_out)
         
-        # Use the last time step
+       
         output = self.fc(attn_out[:, -1, :])
         
         return output
@@ -73,7 +71,7 @@ class TrafficDataPreprocessor:
         min_val = self.scaler_params['min']
         max_val = self.scaler_params['max']
         
-        # Avoid division by zero
+        
         range_val = max_val - min_val
         range_val[range_val == 0] = 1
         
@@ -95,7 +93,7 @@ class TrafficDataPreprocessor:
         
         for i in range(len(traffic_data) - self.sequence_length):
             seq = traffic_data[i:i + self.sequence_length]
-            target = traffic_data[i + self.sequence_length, 0]  # Predict travel time
+            target = traffic_data[i + self.sequence_length, 0] 
             
             sequences.append(seq)
             targets.append(target)
@@ -128,13 +126,13 @@ def train_traffic_model(model, train_loader, val_loader, epochs=50, device='cpu'
             loss = criterion(predictions.squeeze(), batch_y)
             loss.backward()
             
-            # Gradient clipping
+           
             torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
             
             optimizer.step()
             train_loss += loss.item()
         
-        # Validation
+        
         model.eval()
         val_loss = 0
         
@@ -155,7 +153,7 @@ def train_traffic_model(model, train_loader, val_loader, epochs=50, device='cpu'
         logger.info(f"Epoch {epoch+1}/{epochs} - "
                    f"Train Loss: {train_loss:.4f}, Val Loss: {val_loss:.4f}")
         
-        # Save best model
+       
         if val_loss < best_val_loss:
             best_val_loss = val_loss
             torch.save(model.state_dict(), 'models/checkpoints/traffic_best.pth')

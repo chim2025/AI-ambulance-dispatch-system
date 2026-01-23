@@ -1,6 +1,3 @@
-# ============================================================
-# FILE: src/preprocessing/normalization.py
-# ============================================================
 
 import numpy as np
 import pandas as pd

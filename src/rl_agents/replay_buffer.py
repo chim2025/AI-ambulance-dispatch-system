@@ -1,5 +1,4 @@
-# FILE: src/rl_agents/replay_buffer.py
-# ============================================================
+
 
 import numpy as np
 from collections import deque
@@ -74,15 +73,15 @@ class ReplayBuffer:
             Batch of transitions
         """
         if priority_func is None:
-            # Fall back to uniform sampling
+        
             return self.sample(batch_size)
         
-        # Calculate priorities
+  
         priorities = [priority_func(t) for t in self.buffer]
         priorities = np.array(priorities)
         priorities = priorities / priorities.sum()
         
-        # Sample indices based on priorities
+      
         indices = np.random.choice(
             len(self.buffer), 
             size=min(batch_size, len(self.buffer)),
@@ -156,24 +155,22 @@ class PrioritizedReplayBuffer(ReplayBuffer):
         if len(self.buffer) == 0:
             return None
         
-        # Calculate sampling probabilities
+      
         priorities = np.array(list(self.priorities))
         probs = priorities ** self.alpha
         probs = probs / probs.sum()
-        
-        # Sample indices
+       
         indices = np.random.choice(
             len(self.buffer),
             size=min(batch_size, len(self.buffer)),
             replace=False,
             p=probs
         )
-        
-        # Get samples
+  
         batch = [self.buffer[i] for i in indices]
         states, actions, rewards, next_states, dones = zip(*batch)
         
-        # Calculate importance sampling weights
+   
         weights = (len(self.buffer) * probs[indices]) ** (-self.beta)
         weights = weights / weights.max()
         

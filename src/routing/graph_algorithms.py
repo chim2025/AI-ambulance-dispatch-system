@@ -1,10 +1,8 @@
-# ============================================================
-# FILE: src/routing/graph_algorithms.py
-# ============================================================
+
 
 import networkx as nx
 import numpy as np
-from typing import List, Set, Dict
+from typing import List, Set, Dict, Tuple
 import logging
 
 logger = logging.getLogger(__name__)
@@ -18,7 +16,7 @@ def find_central_nodes(graph: nx.Graph, k: int = 5) -> List[int]:
     """
     centrality = nx.betweenness_centrality(graph, weight='travel_time')
     
-    # Sort by centrality
+
     sorted_nodes = sorted(centrality.items(), key=lambda x: x[1], reverse=True)
     
     central_nodes = [node for node, _ in sorted_nodes[:k]]
@@ -45,7 +43,7 @@ def calculate_coverage(graph: nx.Graph, station_locations: List[int],
     covered_nodes = set()
     
     for station in station_locations:
-        # Find all nodes reachable within time limit
+       
         lengths = nx.single_source_dijkstra_path_length(
             graph, station, cutoff=max_response_time, weight='travel_time'
         )
@@ -72,16 +70,15 @@ def optimize_station_placement(graph: nx.Graph, num_stations: int,
     for _ in range(num_stations):
         best_station = None
         best_new_coverage = 0
-        
-        # Try each uncovered node as potential station
+      
         for candidate in all_nodes - set(selected_stations):
-            # Calculate what this station would cover
+       
             lengths = nx.single_source_dijkstra_path_length(
                 graph, candidate, cutoff=max_response_time, weight='travel_time'
             )
             reachable = set(lengths.keys())
             
-            # Count new nodes covered
+           
             new_coverage = len(reachable - covered_nodes)
             
             if new_coverage > best_new_coverage:
@@ -109,7 +106,7 @@ def detect_bottlenecks(graph: nx.Graph, threshold: float = 0.8) -> List[Tuple]:
     """
     edge_centrality = nx.edge_betweenness_centrality(graph, weight='travel_time')
     
-    # Normalize
+   
     max_centrality = max(edge_centrality.values()) if edge_centrality else 1
     
     bottlenecks = [

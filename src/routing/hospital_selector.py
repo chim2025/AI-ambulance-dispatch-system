@@ -1,6 +1,4 @@
-# ============================================================
-# FILE: src/routing/hospital_selector.py
-# ============================================================
+
 
 import numpy as np
 from typing import List, Dict, Tuple
@@ -37,7 +35,7 @@ class HospitalSelector:
             )
             scores.append((hospital['id'], score))
         
-        # Select hospital with highest score
+     
         best_hospital, best_score = max(scores, key=lambda x: x[1])
         
         logger.info(f"Selected hospital {best_hospital} with score {best_score:.2f}")
@@ -50,31 +48,31 @@ class HospitalSelector:
         """Calculate composite score for hospital selection"""
         score = 0
         
-        # Factor 1: Travel time (negative impact)
+       
         path, travel_time = route_optimizer.shortest_path(
             ambulance_location, hospital['position']
         )
         
         if travel_time == float('inf'):
-            return -1000  # Unreachable
+            return -1000  
         
-        # Normalize to 0-100 scale (lower is better)
-        time_score = max(0, 100 - (travel_time / 60))  # Penalty per minute
+       
+        time_score = max(0, 100 - (travel_time / 60)) 
         score += time_score * 0.4
         
-        # Factor 2: Specialty match
+       
         required_specialty = emergency.get('required_specialty', 'general')
         if required_specialty in hospital.get('specialties', ['general']):
             score += 30
         
-        # Factor 3: Hospital capacity (lower occupancy is better)
+       
         capacity_score = (1 - hospital.get('capacity', 0.5)) * 20
         score += capacity_score
         
-        # Factor 4: Severity consideration
+       
         severity = emergency.get('severity', 1)
-        if severity >= 2:  # High severity
-            # For critical cases, prioritize specialty match over distance
+        if severity >= 2: 
+           
             if required_specialty in hospital.get('specialties', []):
                 score += 20
         
@@ -111,7 +109,7 @@ class HospitalSelector:
                 'capacity': hospital.get('capacity', 0.5)
             })
         
-        # Sort by score
+     
         recommendations.sort(key=lambda x: x['score'], reverse=True)
         
         return recommendations[:top_k]

@@ -1,6 +1,4 @@
-# ============================================================
-# FILE: src/preprocessing/data_loader.py (ADD THESE FUNCTIONS)
-# ============================================================
+
 
 import pandas as pd
 import numpy as np
@@ -54,12 +52,12 @@ def create_train_val_test_split(X, y, train_size=0.7, val_size=0.15, test_size=0
     Returns:
         X_train, X_val, X_test, y_train, y_val, y_test
     """
-    # Validate split sizes
+   
     total = train_size + val_size + test_size
     if not np.isclose(total, 1.0):
         raise ValueError(f"Split sizes must sum to 1.0, got {total}")
     
-    # First split: train + val vs test
+
     test_size_adjusted = test_size / total
     stratify_arg = y if stratify else None
     
@@ -70,7 +68,7 @@ def create_train_val_test_split(X, y, train_size=0.7, val_size=0.15, test_size=0
         stratify=stratify_arg
     )
     
-    # Second split: train vs val
+  
     val_size_adjusted = val_size / (train_size + val_size)
     stratify_arg = y_temp if stratify else None
     
@@ -83,8 +81,8 @@ def create_train_val_test_split(X, y, train_size=0.7, val_size=0.15, test_size=0
     
     logger.info(f"Split sizes - Train: {len(X_train)}, Val: {len(X_val)}, Test: {len(X_test)}")
     
-    # Log class distribution
-    if len(np.unique(y)) < 20:  # Only for classification with reasonable number of classes
+   
+    if len(np.unique(y)) < 20: 
         logger.info("Class distribution:")
         logger.info(f"  Train: {np.bincount(y_train)}")
         logger.info(f"  Val:   {np.bincount(y_val)}")

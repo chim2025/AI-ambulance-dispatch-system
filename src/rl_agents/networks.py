@@ -1,7 +1,3 @@
-# ============================================================
-# FILE: src/rl_agents/networks.py
-# ============================================================
-
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -13,7 +9,7 @@ class DQN(nn.Module):
     def __init__(self, state_dim, action_dim, hidden_dims=[256, 128]):
         super(DQN, self).__init__()
         
-        # Shared feature extractor
+    
         layers = []
         input_dim = state_dim
         
@@ -27,7 +23,7 @@ class DQN(nn.Module):
         
         self.shared_layers = nn.Sequential(*layers)
         
-        # Dueling architecture
+       
         self.value_stream = nn.Sequential(
             nn.Linear(hidden_dims[-1], 64),
             nn.ReLU(),
@@ -46,7 +42,7 @@ class DQN(nn.Module):
         value = self.value_stream(features)
         advantages = self.advantage_stream(features)
         
-        # Combine: Q(s,a) = V(s) + (A(s,a) - mean(A(s,a)))
+       
         q_values = value + (advantages - advantages.mean(dim=1, keepdim=True))
         
         return q_values
@@ -58,7 +54,7 @@ class ActorCritic(nn.Module):
     def __init__(self, state_dim, action_dim, hidden_dim=256):
         super(ActorCritic, self).__init__()
         
-        # Shared feature extractor
+      
         self.shared_layers = nn.Sequential(
             nn.Linear(state_dim, hidden_dim),
             nn.ReLU(),
@@ -66,14 +62,14 @@ class ActorCritic(nn.Module):
             nn.ReLU()
         )
         
-        # Actor head (policy)
+      
         self.actor = nn.Sequential(
             nn.Linear(128, 64),
             nn.ReLU(),
             nn.Linear(64, action_dim)
         )
         
-        # Critic head (value function)
+      
         self.critic = nn.Sequential(
             nn.Linear(128, 64),
             nn.ReLU(),

@@ -69,3 +69,5 @@ outputs/
 tmp/
 temp/
 *.tmp
+tests/testnow.py
+*testnow.py

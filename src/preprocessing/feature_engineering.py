@@ -1,6 +1,4 @@
-# ============================================================
-# FILE: src/preprocessing/feature_engineering.py
-# ============================================================
+
 
 import pandas as pd
 import numpy as np
@@ -29,19 +27,19 @@ class EmergencyFeatureExtractor:
         
         features = {}
         
-        # Check for symptom categories
+      
         for category, keywords in self.symptom_keywords.items():
             features[f'has_{category}'] = any(
                 keyword in transcript_lower for keyword in keywords
             )
         
-        # Urgency indicators
+       
         urgency_words = ['emergency', 'urgent', 'critical', 'dying', 'help', 'hurry']
         features['urgency_score'] = sum(
             word in transcript_lower for word in urgency_words
         )
         
-        # Length indicators
+     
         features['transcript_length'] = len(transcript)
         features['word_count'] = len(transcript.split())
         
@@ -70,7 +68,7 @@ class EmergencyFeatureExtractor:
             'latitude': lat,
             'longitude': lon,
             'location_type': location_type,
-            # Distance from city center (example)
+           
             'distance_from_center': np.sqrt(
                 (lat - 6.5) ** 2 + (lon - 3.4) ** 2
             )
@@ -84,13 +82,13 @@ class EmergencyFeatureExtractor:
         
         result_df = df.copy()
         
-        # Text features
+    
         if 'transcript' in df.columns:
             text_features = df['transcript'].apply(self.extract_text_features)
             text_df = pd.DataFrame(text_features.tolist())
             result_df = pd.concat([result_df, text_df], axis=1)
         
-        # Temporal features
+        
         if 'call_time' in df.columns:
             result_df['call_time'] = pd.to_datetime(result_df['call_time'])
             temporal_features = result_df['call_time'].apply(
@@ -99,7 +97,7 @@ class EmergencyFeatureExtractor:
             temporal_df = pd.DataFrame(temporal_features.tolist())
             result_df = pd.concat([result_df, temporal_df], axis=1)
         
-        # Location features
+        
         if all(col in df.columns for col in ['latitude', 'longitude', 'location_type']):
             location_features = df.apply(
                 lambda row: self.extract_location_features(
@@ -153,21 +151,21 @@ class TrafficFeatureExtractor:
         
         result_df = df.copy()
         
-        # Add lag features
+       
         result_df = self.add_lag_features(
             result_df, 
             ['average_speed', 'congestion_level'],
             lags=[1, 2, 3, 6, 12]
         )
         
-        # Add rolling statistics
+      
         result_df = self.add_rolling_features(
             result_df,
             ['average_speed', 'congestion_level'],
             windows=[3, 6, 12]
         )
         
-        # Remove rows with NaN (from lag/rolling)
+       
         result_df = result_df.dropna()
         
         logger.info(f"Traffic feature extraction complete: {len(result_df.columns)} features")
